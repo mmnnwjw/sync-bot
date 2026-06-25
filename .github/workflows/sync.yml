@@ -2,10 +2,8 @@ name: Sync Third-Party Repo to Gitee
 
 on:
   schedule:
-    # 定时任务：国际标准时间（UTC）16:00，即北京时间每天凌晨 0:00 自动执行一次
-    - cron: '0 16 * * *' 
+    - cron: '*/15 * * * *'
   workflow_dispatch: 
-    # 允许手动触发，方便你现在立刻测试是否成功
 
 jobs:
   sync-job:
@@ -13,12 +11,9 @@ jobs:
     steps:
       - name: Mirror Link and Push
         run: |
-          # 1. 改用 --bare 克隆：只获取真正的分支和 Tag，不夹带 GitHub 的 Pull Requests 记录
           git clone --bare https://github.com/an-anime-team/components.git target-repo
           cd target-repo
           
-          # 2. 精确推送所有分支（refs/heads/*）到 Gitee
           git push https://${{ secrets.GITEE_USER }}:${{ secrets.GITEE_TOKEN }}@gitee.com/${{ secrets.GITEE_USER }}/components.git "refs/heads/*:refs/heads/*" --force
           
-          # 3. 精确推送所有标签（refs/tags/*）到 Gitee
           git push https://${{ secrets.GITEE_USER }}:${{ secrets.GITEE_TOKEN }}@gitee.com/${{ secrets.GITEE_USER }}/components.git "refs/tags/*:refs/tags/*" --force
