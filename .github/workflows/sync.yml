@@ -2,7 +2,7 @@ name: Sync Third-Party Repo to Gitee
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '11 * * * *'
   workflow_dispatch: 
 
 jobs:
